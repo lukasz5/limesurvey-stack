@@ -6,12 +6,12 @@
 
 # Pinned to a patch release so every rebuild gets the same, patched PHP.
 # Bump on each PHP security release (https://www.php.net/releases/).
-ARG PHP_VERSION=8.3.37
+ARG PHP_VERSION=8.3.38
 
 # ---- Fetch and verify the release ----
 FROM debian:bookworm-slim AS source
-ARG LIMESURVEY_VERSION=7.10.0+261109
-ARG LIMESURVEY_SHA256=372551db149955883c4942d492c6c252ca31e55ad53e0561e1576d6d18e7c217
+ARG LIMESURVEY_VERSION=7.15.1+261217
+ARG LIMESURVEY_SHA256=5136f1451e05dcbf691f36f8af73a124993ba71fff7906952751df024f2d562a
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl \
  && rm -rf /var/lib/apt/lists/*
