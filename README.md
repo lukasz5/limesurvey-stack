@@ -149,3 +149,9 @@ Skrypt sprawdza sumy kontrolne, pyta o potwierdzenie i zastępuje bazę, pliki i
 - `apt install unattended-upgrades` — automatyczne poprawki bezpieczeństwa.
 - Logowanie SSH tylko kluczem (`PasswordAuthentication no`), opcjonalnie `fail2ban` dla SSH.
 - `ufw` nie filtruje portów publikowanych przez Dockera. Tutaj publikuje je wyłącznie Traefik (80/443), więc to zamierzone.
+
+## Licencja
+
+[GPL-2.0-or-later](LICENSE). Zestaw pobiera obrazy i oprogramowanie innych autorów (LimeSurvey, Traefik, MariaDB, PHP), które mają własne licencje.
+
+LimeSurvey jest zastrzeżonym znakiem towarowym LimeSurvey GmbH. Ten projekt jest niezależny i nie jest powiązany z LimeSurvey GmbH.

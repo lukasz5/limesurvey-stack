@@ -149,3 +149,9 @@ The script verifies checksums, asks for confirmation and replaces the database, 
 - `apt install unattended-upgrades` for automatic security patches.
 - SSH login with keys only (`PasswordAuthentication no`), optionally `fail2ban` for SSH.
 - `ufw` does not filter ports published by Docker. Here only Traefik publishes them (80/443), so this is intended.
+
+## License
+
+[GPL-2.0-or-later](LICENSE). The stack downloads images and software by other authors (LimeSurvey, Traefik, MariaDB, PHP), which carry their own licenses.
+
+LimeSurvey is a registered trademark of LimeSurvey GmbH. This project is independent and is not affiliated with LimeSurvey GmbH.
