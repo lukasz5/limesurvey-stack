@@ -10,15 +10,22 @@ ARG PHP_VERSION=8.3.38
 
 # ---- Fetch and verify the release ----
 FROM debian:bookworm-slim AS source
-ARG LIMESURVEY_VERSION=7.15.1+261217
-ARG LIMESURVEY_SHA256=5136f1451e05dcbf691f36f8af73a124993ba71fff7906952751df024f2d562a
+ARG LIMESURVEY_VERSION=7.16.0+261221
+ARG LIMESURVEY_SHA256=0c953ce261381ec7f07011bd8a8539bcc71b15d7f5f0aa2ee81e28e1abab7e78
+# Release commit of the default version. LimeSurvey published 7.16.0 without a GitHub tag.
+ARG LIMESURVEY_COMMIT=24ab2b931ce49a288b7814801e0f387ed62687fd
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN curl -fsSL -o ls.tar.gz \
-      "https://github.com/LimeSurvey/LimeSurvey/archive/refs/tags/${LIMESURVEY_VERSION}.tar.gz" \
- && echo "${LIMESURVEY_SHA256}  ls.tar.gz" | sha256sum -c - \
+# The tag first, then the release commit; whichever archive matches the checksum is used.
+RUN for ref in "refs/tags/${LIMESURVEY_VERSION}" "${LIMESURVEY_COMMIT}"; do \
+      curl -fsSL -o ls.tar.gz "https://github.com/LimeSurvey/LimeSurvey/archive/${ref}.tar.gz" \
+        && echo "${LIMESURVEY_SHA256}  ls.tar.gz" | sha256sum -c - \
+        && break; \
+      rm -f ls.tar.gz; \
+    done \
+ && [ -s ls.tar.gz ] \
  && mkdir app \
  && tar xzf ls.tar.gz --strip-components=1 -C app \
  && rm ls.tar.gz \
