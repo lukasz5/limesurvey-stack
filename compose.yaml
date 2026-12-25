@@ -90,8 +90,8 @@ services:
     build:
       context: ./limesurvey
       args:
-        LIMESURVEY_VERSION: ${LIMESURVEY_VERSION:-7.15.1+261217}
-        LIMESURVEY_SHA256: ${LIMESURVEY_SHA256:-5136f1451e05dcbf691f36f8af73a124993ba71fff7906952751df024f2d562a}
+        LIMESURVEY_VERSION: ${LIMESURVEY_VERSION:-7.16.0+261221}
+        LIMESURVEY_SHA256: ${LIMESURVEY_SHA256:-0c953ce261381ec7f07011bd8a8539bcc71b15d7f5f0aa2ee81e28e1abab7e78}
     image: ${STACK_NAME:-limesurvey}-app:local
     depends_on:
       db:
