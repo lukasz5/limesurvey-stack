@@ -14,7 +14,7 @@ Gotowy, zabezpieczony zestaw do uruchomienia LimeSurvey na serwerze Ubuntu z Doc
 
 ## Wymagania
 
-- Ubuntu 22.04/24.04 (lub Debian 12). Docker Engine z wtyczką `docker compose` (instalator może go doinstalować z oficjalnego repozytorium Dockera).
+- Ubuntu 22.04/24.04/26.04 (lub Debian 12). Docker Engine z wtyczką `docker compose` (instalator może go doinstalować z oficjalnego repozytorium Dockera).
 - Wolne porty 80 i 443 na hoście (Traefik jest jedynym kontenerem z otwartymi portami).
 - Rekord DNS A/AAAA domeny wskazujący na serwer — potrzebny do wydania certyfikatu.
 

@@ -14,7 +14,7 @@ A ready-made, hardened kit for running LimeSurvey on an Ubuntu server with Docke
 
 ## Requirements
 
-- Ubuntu 22.04/24.04 (or Debian 12). Docker Engine with the `docker compose` plugin (the installer can install it from Docker's official repository).
+- Ubuntu 22.04/24.04/26.04 (or Debian 12). Docker Engine with the `docker compose` plugin (the installer can install it from Docker's official repository).
 - Ports 80 and 443 free on the host (Traefik is the only container with published ports).
 - A DNS A/AAAA record for your domain pointing at the server, needed to issue the certificate.
 
